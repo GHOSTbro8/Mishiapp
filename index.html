@@ -2,7 +2,16 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101510"><title>365 DAYS — Mishi</title>
+<meta name="theme-color" content="#101510">
+<meta name="description" content="365 días para construir hábitos, acompañado por Mishi.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mishi">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<title>365 DAYS — Mishi</title>
 <style>
 :root{color-scheme:dark;--bg:#0b100c;--panel:#151d17;--panel2:#1d2920;--line:#304033;--green:#a8ef79;--muted:#a0afa1;--white:#f2f6f0;--gold:#f5d477;--pink:#ffabb9}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#2a402a 0%,#0b100c 58%);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--white);min-height:100vh}
@@ -94,4 +103,11 @@ $('shop').onclick=e=>{let id=e.target.dataset.buy;if(!id)return;let it=items.fin
 $('export').onclick=()=>{let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.href=u;a.download='mi-365-days-mishi.json';a.click();URL.revokeObjectURL(u);notify('Registro exportado.')};
 $('reset').onclick=()=>{if(confirm('¿Reiniciar el año y borrar desafíos, registros y objetos? Exportá antes si querés conservarlos.')){data={catName:'Mishi',challenges:[{id:uid(),name:'Mi primer desafío',objectives:[],start:null,days:{}}],active:null,owned:[],spent:0};data.active=data.challenges[0].id;selectedDate=today();calendarMonth=dt(today()).getMonth();calendarYear=dt(today()).getFullYear();persist();render();notify('¡Nuevo comienzo!') }};
 render();persist();
+
+// Service worker: permite instalar Mishi y usar la app sin conexión.
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(err => console.warn('No se pudo registrar el modo app:', err));
+  });
+}
 </script></body></html>
